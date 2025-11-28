@@ -1,25 +1,37 @@
 name: Lightspeed Core Service (LCS)
 service:
-  host: 0.0.0.0
+  host: localhost
   port: 8080
+
   auth_enabled: false
   workers: 1
   color_log: true
   access_log: true
 llama_stack:
-  # Uses a remote llama-stack service
-  # The instance would have already been started with a llama-stack-run.yaml file
-  use_as_library_client: false
-  # Alternative for "as library use"
-  # use_as_library_client: true
-  # library_client_config_path: <path-to-llama-stack-run.yaml-file>
-  url: http://llama-stack:8321
-  api_key: xyzzy
+  use_as_library_client: true
+  library_client_config_path: run.yaml
 user_data_collection:
   feedback_enabled: true
   feedback_storage: "/tmp/data/feedback"
   transcripts_enabled: true
   transcripts_storage: "/tmp/data/transcripts"
-
 authentication:
   module: "noop"
+authorization: null
+inference:
+  default_model: gpt-4o-mini
+  default_provider: openai
+mcp_servers:
+  - name: "acm-search"
+    provider_id: "model-context-protocol"
+    url: "http://localhost:9082/sse"
+  - name: "dashboard"
+    provider_id: "model-context-protocol"
+    url: "http://localhost:9081/mcp"
+
+customization:
+  system_prompt: |-
+    Always use available tools.
+    
+    When creating table widgets, include a descriptive title that identifies the data being displayed.
+    For example: "Pods in openshift-monitoring namespace" or "Failed Pods - All Clusters"

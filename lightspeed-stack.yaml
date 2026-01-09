@@ -18,6 +18,10 @@ user_data_collection:
 authentication:
   module: "noop"
 authorization: null
+conversation_cache:
+  type: "sqlite"
+  sqlite:
+    db_path: "/tmp/data/conversation-cache.db"
 inference:
   default_model: gpt-4o-mini
   default_provider: openai
